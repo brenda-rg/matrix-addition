@@ -17,7 +17,6 @@ __global__ void matAdd(int dim, const float *A, const float *B, float* C) {
     // INSERT KERNEL CODE HERE
     int Row = blockIdx.y*blockDim.y + threadIdx.y;
     int Col = blockIdx.x*blockDim.x + threadIdx.x;
-    // each thread computes one element of d_Pout if in range
     if ((Row < dim) && (Col < dim)) {
         C[Row*dim+Col] = A[Row*dim+Col]+ B[Row*dim+Col];
     }
